@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0e19">
+  <title>Equipe ECLIPSE</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0a0e19;--panel:#111827;--line:#29354a;--text:#edf1fa;--muted:#9aa7bc;--purple:#9b87f5;--purple2:#7663d9;--green:#69c99d;--gold:#d8b875;--red:#e27c83}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#262044 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+    .wrap{max-width:900px;margin:0 auto;padding:18px 15px 34px;min-height:100vh;display:flex;flex-direction:column}
+    header{display:flex;align-items:center;gap:12px;padding:8px 0 17px;border-bottom:1px solid var(--line)}.mark{width:42px;height:42px;border-radius:13px;background:#292044;border:1px solid #514477;display:grid;place-items:center;color:#d7caff;font-size:23px}.brand{flex:1}.brand strong{letter-spacing:2px;font-size:14px;display:block}.brand small{font-size:10px;letter-spacing:1px;color:#a99bd0}.back{color:#d4caff;text-decoration:none;font-size:12px;border:1px solid var(--line);padding:8px 10px;border-radius:9px}
+    .intro{padding:23px 0 13px}.eyebrow{font-size:10px;letter-spacing:1.8px;color:#b9a8ff;font-weight:700}.intro h1{font-size:27px;line-height:1.2;margin:8px 0}.intro p{color:var(--muted);font-size:13px;margin:0;max-width:720px}
+    .status{display:flex;align-items:center;gap:8px;margin:13px 0 17px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--muted);font-size:12px}.dot{width:8px;height:8px;border-radius:50%;background:var(--gold);flex:none}.dot.ok{background:var(--green)}.dot.bad{background:var(--red)}
+    .team-strip{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:15px}.agent{border:1px solid var(--line);border-radius:13px;background:var(--panel);padding:13px;display:flex;gap:11px;align-items:center}.avatar{height:39px;width:39px;border-radius:11px;background:#30284f;color:#d5c9ff;display:grid;place-items:center;font-size:20px;flex:none}.agent strong{display:block;font-size:12px}.agent small{color:var(--muted);font-size:10px}
+    .panel{border:1px solid var(--line);border-radius:16px;background:#101725;overflow:hidden;box-shadow:0 16px 45px #0003}.panel-head{padding:14px 16px;border-bottom:1px solid var(--line)}.panel-head strong{font-size:13px}.panel-head p{font-size:11px;color:var(--muted);margin:4px 0 0}.form{padding:14px;display:flex;flex-direction:column;gap:10px}.form textarea{width:100%;min-height:105px;max-height:260px;resize:vertical;background:#151e2d;color:var(--text);border:1px solid #354158;border-radius:11px;padding:12px;font:13px/1.5 inherit;outline:none}.form textarea:focus{border-color:#8674dc}.form-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.hint{font-size:10px;color:var(--muted)}button{cursor:pointer}.primary{border:0;border-radius:10px;padding:11px 16px;background:linear-gradient(135deg,var(--purple),var(--purple2));color:white;font-weight:700;font-size:12px}.primary:disabled{opacity:.5;cursor:not-allowed}.secondary{border:1px solid var(--line);background:#151e2d;color:#c5cee0;border-radius:9px;padding:8px 11px;font-size:11px}
+    .results{display:none;margin-top:16px;gap:12px}.results.visible{display:grid}.result-card{background:#111827;border:1px solid var(--line);border-radius:13px;overflow:hidden}.result-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}.result-head .avatar{height:32px;width:32px;font-size:16px}.result-head strong{font-size:12px;display:block}.result-head small{font-size:10px;color:var(--muted);overflow-wrap:anywhere}.model{margin-left:auto;max-width:54%;font-size:9px;color:#cbbfff;background:#211d37;border:1px solid #3c355a;padding:5px 7px;border-radius:20px;overflow-wrap:anywhere;text-align:right}.result-body{padding:14px;font-size:12px;line-height:1.7;color:#e7ecf6;white-space:pre-wrap;overflow-wrap:anywhere;max-height:60vh;overflow:auto}.error{display:none;margin-top:14px;padding:11px 13px;border:1px solid #64333d;background:#351f29;color:#ffc5ca;border-radius:10px;font-size:12px}.error.visible{display:block}.footer-note{font-size:10px;line-height:1.6;color:#8492a9;margin:13px 2px}.footer-note strong{color:#e2d7ff}
+    @media(max-width:560px){.wrap{padding:12px 11px 22px}.intro h1{font-size:23px}.team-strip{grid-template-columns:1fr}.form-foot{align-items:stretch}.primary{width:100%}.model{max-width:48%;font-size:8px}.result-body{max-height:none}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="mark">✦</div>
+      <div class="brand"><strong>ECLIPSE</strong><small>AI CONTROL CENTER</small></div>
+      <a class="back" href="/central-de-ia/">← Central</a>
+    </header>
+
+    <section class="intro">
+      <div class="eyebrow">PRIMEIRA EQUIPE · TESTE CONTROLADO</div>
+      <h1>Coordenador + Arquiteto</h1>
+      <p>O coordenador transforma seu pedido em um briefing. O Arquiteto recebe esse briefing e prepara um plano técnico. Nesta etapa, eles planejam; ainda não editam os arquivos do jogo.</p>
+    </section>
+
+    <div class="status" role="status"><span class="dot" id="status-dot"></span><span id="status-text">Verificando o servidor...</span></div>
+
+    <section class="team-strip" aria-label="Agentes desta equipe">
+      <article class="agent"><div class="avatar">♜</div><div><strong>Coordenador</strong><small>Organiza o pedido e delega.</small></div></article>
+      <article class="agent"><div class="avatar">⌖</div><div><strong>Arquiteto</strong><small>Elabora o plano técnico.</small></div></article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><strong>Enviar uma tarefa para a equipe</strong><p>Uma solicitação executa duas chamadas ao modelo gratuito: coordenador e arquiteto.</p></div>
+      <form class="form" id="team-form">
+        <label for="task-input" class="hint">Descreva o que deseja planejar no ECLIPSE</label>
+        <textarea id="task-input" maxlength="6000" required placeholder="Ex.: Planejem uma masmorra na Floresta Sombria com três chefes, caminhos secretos e recompensas..."></textarea>
+        <div class="form-foot"><span class="hint">Não envie senhas, chaves ou dados pessoais.</span><button class="primary" id="send-button" type="submit">Enviar para a equipe →</button></div>
+      </form>
+    </section>
+
+    <section class="results" id="results" aria-live="polite">
+      <article class="result-card">
+        <div class="result-head"><div class="avatar">♜</div><div><strong>1. Coordenador</strong><small>Briefing delegado ao Arquiteto</small></div><span class="model" id="coordinator-model">Modelo não informado</span></div>
+        <div class="result-body" id="coordinator-answer"></div>
+      </article>
+      <article class="result-card">
+        <div class="result-head"><div class="avatar">⌖</div><div><strong>2. Arquiteto</strong><small>Plano técnico</small></div><span class="model" id="architect-model">Modelo não informado</span></div>
+        <div class="result-body" id="architect-answer"></div>
+      </article>
+      <button class="secondary" id="copy-plan" type="button">Copiar plano do Arquiteto</button>
+    </section>
+
+    <div class="error" id="error-box" role="alert"></div>
+    <div class="form-foot" style="margin-top:12px"><button class="secondary" id="check-button" type="button">Testar servidor</button><button class="secondary" id="clear-button" type="button">Limpar resultados</button></div>
+    <p class="footer-note"><strong>Importante:</strong> esta é a primeira coordenação sequencial. Cada tarefa usa duas solicitações do OpenRouter. As funções são separadas por instruções, mas podem usar o mesmo modelo ou modelos diferentes escolhidos automaticamente. O sistema ainda não altera o jogo. O endpoint também precisa de proteção adicional contra abuso antes de ser divulgado publicamente.</p>
+  </main>
+
+  <script>
+    (() => {
+      'use strict';
+      const API = 'https://throbbing-sky-9100.ursobsel.workers.dev';
+      const $ = (id) => document.getElementById(id);
+      const dot = $('status-dot');
+      const statusText = $('status-text');
+      const form = $('team-form');
+      const input = $('task-input');
+      const send = $('send-button');
+      const results = $('results');
+      const errorBox = $('error-box');
+      let lastArchitectPlan = '';
+
+      function setStatus(kind, message) {
+        dot.className = 'dot' + (kind ? ' ' + kind : '');
+        statusText.textContent = message;
+      }
+
+      async function checkHealth() {
+        setStatus('', 'Verificando o servidor...');
+        try {
+          const response = await fetch(API + '/health');
+          const data = await response.json();
+          if (!response.ok || !data.ok) throw new Error(data.error || 'Servidor indisponível.');
+          setStatus('ok', 'Servidor conectado. Rotas disponíveis: ' + (data.routes || []).join(', '));
+        } catch (error) {
+          setStatus('bad', 'Não foi possível verificar o servidor. ' + error.message);
+        }
+      }
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const message = input.value.trim();
+        if (!message || send.disabled) return;
+        send.disabled = true;
+        send.textContent = 'A equipe está trabalhando...';
+        errorBox.classList.remove('visible');
+        results.classList.remove('visible');
+        setStatus('', 'Coordenador preparando o briefing e Arquiteto elaborando o plano...');
+
+        try {
+          const response = await fetch(API + '/team', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message })
+          });
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok || !data.ok || !data.coordinator || !data.architect) {
+            throw new Error(data.error || 'O servidor não retornou o resultado da equipe.');
+          }
+
+          $('coordinator-answer').textContent = data.coordinator.answer || 'Sem briefing retornado.';
+          $('architect-answer').textContent = data.architect.answer || 'Sem plano retornado.';
+          $('coordinator-model').textContent = data.coordinator.model || 'Modelo não informado';
+          $('architect-model').textContent = data.architect.model || 'Modelo não informado';
+          $('coordinator-model').title = data.coordinator.model || '';
+          $('architect-model').title = data.architect.model || '';
+          lastArchitectPlan = data.architect.answer || '';
+          results.classList.add('visible');
+          setStatus('ok', 'Briefing e plano recebidos. Fluxo: coordenador → arquiteto.');
+          results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } catch (error) {
+          errorBox.textContent = 'Não foi possível concluir a tarefa: ' + error.message;
+          errorBox.classList.add('visible');
+          setStatus('bad', 'A equipe não conseguiu concluir a solicitação.');
+        } finally {
+          send.disabled = false;
+          send.textContent = 'Enviar para a equipe →';
+        }
+      });
+
+      $('check-button').addEventListener('click', checkHealth);
+      $('clear-button').addEventListener('click', () => {
+        results.classList.remove('visible');
+        errorBox.classList.remove('visible');
+        $('coordinator-answer').textContent = '';
+        $('architect-answer').textContent = '';
+        lastArchitectPlan = '';
+        setStatus('ok', 'Resultados limpos. O servidor permanece conectado se estiver disponível.');
+      });
+      $('copy-plan').addEventListener('click', async () => {
+        if (!lastArchitectPlan) return;
+        try {
+          await navigator.clipboard.writeText(lastArchitectPlan);
+          $('copy-plan').textContent = 'Plano copiado!';
+        } catch {
+          $('copy-plan').textContent = 'Não foi possível copiar neste navegador.';
+        }
+      });
+      checkHealth();
+    })();
+  </script>
+</body>
+</html>
