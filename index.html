@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Central de comando do projeto ECLIPSE — protótipo local para organizar agentes e tarefas de desenvolvimento.">
+  <title>Central ECLIPSE</title>
+  <link rel="icon" type="image/svg+xml" href="assets/eclipse-mark.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark"><span>✦</span></div>
+        <div class="brand-copy"><strong>ECLIPSE</strong><small>AI CONTROL CENTER</small></div>
+      </div>
+
+      <div class="workspace-switcher">
+        <div class="workspace-icon">E</div>
+        <div class="workspace-copy"><strong>Projeto ECLIPSE</strong><small>RPG · Desenvolvimento</small></div>
+        <span class="chevron">⌄</span>
+      </div>
+
+      <div class="nav-label">ESPAÇO DE TRABALHO</div>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <button class="nav-item active" data-page="overview"><span class="nav-icon">◫</span><span>Visão geral</span></button>
+        <button class="nav-item" data-page="team"><span class="nav-icon">♧</span><span>Equipe de agentes</span><span class="nav-count">5</span></button>
+        <button class="nav-item" data-page="tasks"><span class="nav-icon">☷</span><span>Tarefas</span><span class="nav-count" id="nav-task-count">0</span></button>
+        <button class="nav-item" data-page="project"><span class="nav-icon">▧</span><span>Projeto</span></button>
+      </nav>
+
+      <div class="nav-label nav-label-spaced">CONFIGURAÇÃO</div>
+      <nav class="main-nav" aria-label="Configurações">
+        <button class="nav-item" data-page="integrations"><span class="nav-icon">⌘</span><span>Conexões</span><span class="connection-dot"></span></button>
+        <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span><span>Preferências</span></button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="prototype-note"><span class="note-dot"></span><div><strong>Modo protótipo</strong><small>Agentes ainda não conectados</small></div></div>
+        <div class="profile-row"><div class="profile-avatar">E</div><div class="profile-copy"><strong>Responsável pelo projeto</strong><small>Administrador</small></div><span class="profile-more">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Abrir menu">☰</button>
+        <div class="breadcrumb"><span>Projetos</span><span class="crumb-sep">/</span><strong id="breadcrumb-current">Visão geral</strong></div>
+        <div class="topbar-actions">
+          <span class="environment-pill"><i></i> Protótipo local</span>
+          <button class="help-button" id="help-button" aria-label="Ajuda">?</button>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="page active" id="page-overview">
+          <div class="page-heading heading-row">
+            <div><div class="eyebrow">CENTRAL DE COMANDO</div><h1>Visão geral</h1><p class="page-subtitle">Organize o desenvolvimento do seu RPG em um só lugar.</p></div>
+            <button class="button button-secondary" id="go-project"><span>▧</span> Ver projeto</button>
+          </div>
+
+          <div class="welcome-banner">
+            <div class="welcome-content">
+              <div class="welcome-kicker"><span class="sparkle">✦</span> SEU ESTÚDIO DE DESENVOLVIMENTO</div>
+              <h2>Vamos construir o<br><em>mundo de ECLIPSE.</em></h2>
+              <p>Registre uma tarefa para organizar o próximo passo do projeto. Os agentes serão conectados em uma etapa posterior.</p>
+            </div>
+            <div class="banner-orbit orbit-one"></div><div class="banner-orbit orbit-two"></div><div class="banner-planet"><span>✦</span></div>
+            <div class="banner-bottom-label">FANTASIA SOMBRIA <span>·</span> PIXEL ART <span>·</span> RPG 2D</div>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon violet">♧</span><span class="stat-caption">PLANEJADOS</span></div><div class="stat-value" id="stat-agents">5</div><div class="stat-foot">Especialistas definidos</div></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon blue">◷</span><span class="stat-caption">CONECTADOS</span></div><div class="stat-value" id="stat-connected">0 <small>/ 5</small></div><div class="stat-foot">Aguardando integração</div></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon gold">☷</span><span class="stat-caption">TAREFAS</span></div><div class="stat-value" id="stat-tasks">0</div><div class="stat-foot">Registradas nesta central</div></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon green">✓</span><span class="stat-caption">CONCLUÍDAS</span></div><div class="stat-value" id="stat-done">0</div><div class="stat-foot">Aguardando primeiros trabalhos</div></article>
+          </div>
+
+          <div class="section-heading"><div><h3>Dar uma ordem</h3><p>Descreva o que você gostaria de desenvolver.</p></div><span class="section-tag">ENTRADA DE TAREFA</span></div>
+          <form class="command-card" id="task-form">
+            <label for="task-input" class="sr-only">Descreva a tarefa</label>
+            <textarea id="task-input" rows="3" maxlength="1200" placeholder="Ex.: Planejar uma nova área explorável ao norte da Vila de Valen, com caminhos, inimigos e entrada para uma mina..."></textarea>
+            <div class="command-footer"><span class="command-hint"><span>ⓘ</span> Por enquanto, a tarefa será salva na central. Nenhuma IA será acionada.</span><button class="button button-primary" type="submit">Registrar tarefa <span>→</span></button></div>
+          </form>
+
+          <div class="lower-grid">
+            <section class="panel-card"><div class="panel-heading"><div><h3>Equipe planejada</h3><p>Os cinco papéis da nossa equipe.</p></div><button class="text-button" data-open-page="team">Ver equipe <span>→</span></button></div><div class="mini-team" id="mini-team"></div></section>
+            <section class="panel-card"><div class="panel-heading"><div><h3>Próximos passos</h3><p>O que falta para ativar a equipe.</p></div></div><div class="step-list"><div class="step-item"><span class="step-number complete">1</span><div><strong>Central criada</strong><small>Interface inicial pronta</small></div><span class="step-status done">PRONTO</span></div><div class="step-item"><span class="step-number">2</span><div><strong>Conectar o GitHub</strong><small>Acessar os arquivos do jogo</small></div><span class="step-status">PENDENTE</span></div><div class="step-item"><span class="step-number">3</span><div><strong>Conectar o primeiro modelo</strong><small>Ativar o coordenador de IA</small></div><span class="step-status">PENDENTE</span></div></div></section>
+          </div>
+          <div class="disclaimer"><span>ⓘ</span><p><strong>Importante:</strong> esta é a primeira versão visual e organizacional da central. Ela salva tarefas neste navegador, mas ainda não executa agentes, altera arquivos do jogo nem se conecta ao GitHub ou à Arena.</p></div>
+        </section>
+
+        <section class="page" id="page-team">
+          <div class="page-heading"><div><div class="eyebrow">ESPECIALISTAS</div><h1>Equipe de agentes</h1><p class="page-subtitle">Cinco funções planejadas para trabalhar no ECLIPSE.</p></div></div>
+          <div class="notice-card"><span class="notice-icon">ⓘ</span><div><strong>Esta equipe ainda não está conectada.</strong><p>Os cartões representam as funções que vamos configurar. Nenhum agente está trabalhando em segundo plano nesta versão.</p></div></div>
+          <div class="agent-grid" id="agent-grid"></div>
+        </section>
+
+        <section class="page" id="page-tasks">
+          <div class="page-heading heading-row"><div><div class="eyebrow">ACOMPANHAMENTO</div><h1>Tarefas</h1><p class="page-subtitle">Pedidos que você registrou nesta central.</p></div><button class="button button-primary" id="new-task-button">＋ Nova tarefa</button></div>
+          <div class="task-toolbar"><div class="filter-tabs" role="group" aria-label="Filtrar tarefas"><button class="filter-tab active" data-filter="all">Todas</button><button class="filter-tab" data-filter="open">Em aberto</button><button class="filter-tab" data-filter="done">Concluídas</button></div><button class="button button-quiet button-small" id="export-tasks">↓ Exportar tarefas</button></div>
+          <div class="tasks-list" id="tasks-list"></div>
+        </section>
+
+        <section class="page" id="page-project">
+          <div class="page-heading"><div><div class="eyebrow">VISÃO DO PROJETO</div><h1>Projeto ECLIPSE</h1><p class="page-subtitle">O RPG que nossa equipe vai ajudar a desenvolver.</p></div></div>
+          <div class="project-hero"><div class="project-symbol">☾</div><div><div class="project-type">RPG 2D · FANTASIA MEDIEVAL</div><h2>ECLIPSE</h2><p>Um mundo de fantasia sombria, com mapas conectados, exploração, combate e progressão.</p></div><span class="project-state">EM PREPARAÇÃO</span></div>
+          <div class="project-info-grid"><article class="info-card"><span class="info-label">CÂMERA</span><strong>Top-down</strong><small>Visão de cima</small></article><article class="info-card"><span class="info-label">VISUAL</span><strong>Pixel art</strong><small>Detalhada</small></article><article class="info-card"><span class="info-label">PROTAGONISTA</span><strong>Cavaleiro misterioso</strong><small>Personagem principal</small></article><article class="info-card"><span class="info-label">PROGRESSÃO</span><strong>Níveis e equipamentos</strong><small>Atributos e melhorias</small></article></div>
+          <div class="panel-card project-files"><div class="panel-heading"><div><h3>Arquivos do projeto</h3><p>Conexão com o repositório ainda não configurada.</p></div><span class="status-chip pending">NÃO CONECTADO</span></div><div class="repo-placeholder"><div class="repo-icon">⌘</div><div><strong>Repositório eclipse-rpg</strong><small>Quando conectarmos o GitHub, os arquivos aparecerão aqui.</small></div></div></div>
+        </section>
+
+        <section class="page" id="page-integrations">
+          <div class="page-heading"><div><div class="eyebrow">CONFIGURAÇÃO</div><h1>Conexões</h1><p class="page-subtitle">Serviços que vamos conectar nas próximas etapas.</p></div></div>
+          <div class="integration-list">
+            <article class="integration-card"><div class="integration-brand github-brand">GH</div><div class="integration-copy"><h3>GitHub</h3><p>Permite que os agentes leiam o código do ECLIPSE e proponham alterações em branches.</p><span class="integration-detail">Precisaremos autorizar um repositório específico.</span></div><span class="status-chip pending">NÃO CONECTADO</span></article>
+            <article class="integration-card"><div class="integration-brand arena-brand">A</div><div class="integration-copy"><h3>Arena API</h3><p>Fornece acesso aos modelos de IA que poderão ser usados pelos agentes.</p><span class="integration-detail">A chave de API deve ficar protegida no servidor, nunca nesta página.</span></div><span class="status-chip pending">NÃO CONECTADO</span></article>
+            <article class="integration-card"><div class="integration-brand crew-brand">C</div><div class="integration-copy"><h3>CrewAI</h3><p>Coordena os especialistas, distribui tarefas e organiza as entregas.</p><span class="integration-detail">Será instalado no servidor da central.</span></div><span class="status-chip pending">NÃO CONFIGURADO</span></article>
+            <article class="integration-card"><div class="integration-brand image-brand">✦</div><div class="integration-copy"><h3>Geração de imagens</h3><p>Ferramenta para criar sprites, cenários e outros recursos visuais.</p><span class="integration-detail">Escolheremos um serviço compatível quando chegarmos a esta etapa.</span></div><span class="status-chip pending">NÃO CONECTADO</span></article>
+          </div>
+          <div class="security-note"><span>🔒</span><div><strong>Segurança das contas</strong><p>Não cole senhas nem chaves secretas nesta central. Quando chegar a hora, vamos configurá-las no servidor, em variáveis de ambiente protegidas.</p></div></div>
+        </section>
+
+        <section class="page" id="page-settings">
+          <div class="page-heading"><div><div class="eyebrow">PREFERÊNCIAS</div><h1>Preferências</h1><p class="page-subtitle">Informações e dados desta versão da central.</p></div></div>
+          <div class="panel-card settings-card"><div class="settings-row"><div><strong>Salvar tarefas neste navegador</strong><p>As tarefas ficam salvas no armazenamento local deste navegador.</p></div><span class="status-chip active-chip">ATIVADO</span></div><div class="settings-row"><div><strong>Modo de operação</strong><p>Protótipo local, sem execução de agentes ou serviços externos.</p></div><span class="status-chip pending">DEMONSTRAÇÃO</span></div><div class="settings-row"><div><strong>Limpar tarefas salvas</strong><p>Remove as tarefas registradas neste navegador.</p></div><button class="button button-danger button-small" id="clear-tasks">Limpar tarefas</button></div></div>
+          <div class="about-card"><div class="brand-mark small-mark"><span>✦</span></div><div><strong>Central ECLIPSE</strong><p>Versão inicial · Protótipo local</p><small>Feita para organizar o futuro desenvolvimento multiagente do RPG ECLIPSE.</small></div></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop" id="modal-backdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" aria-label="Fechar">×</button>
+      <div class="eyebrow">CENTRAL ECLIPSE</div><h2 id="modal-title">Antes de começar</h2>
+      <p>Esta versão organiza o projeto e registra suas tarefas localmente. Para uma equipe de IA realmente executar trabalho, ainda precisaremos criar o servidor e conectar os serviços externos.</p>
+      <button class="button button-primary" id="modal-ok">Entendi</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
