@@ -13,7 +13,7 @@
     .intro{padding:24px 0 14px}.eyebrow{font-size:10px;letter-spacing:1.8px;color:#b9a8ff;font-weight:700}.intro h1{font-size:27px;line-height:1.2;margin:8px 0}.intro p{color:var(--muted);font-size:13px;margin:0;max-width:680px}
     .status{display:flex;align-items:center;gap:8px;margin:14px 0 16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#111827;color:var(--muted);font-size:12px}.dot{width:8px;height:8px;border-radius:50%;background:#d6a85c;flex:none}.dot.ok{background:var(--green)}.dot.bad{background:var(--red)}
     .chat{flex:1;min-height:300px;border:1px solid var(--line);border-radius:16px;background:#101725;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 16px 45px #0003}.chat-head{padding:13px 15px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}.avatar{height:34px;width:34px;border-radius:10px;background:#30284f;color:#d5c9ff;display:grid;place-items:center;font-size:18px}.chat-head strong{display:block;font-size:13px}.chat-head small{color:var(--muted);font-size:11px}.model-pill{margin-left:auto;border:1px solid #3c355a;background:#211d37;color:#cbbfff;padding:5px 8px;border-radius:20px;font-size:10px}
-    .messages{padding:16px;display:flex;flex-direction:column;gap:12px;flex:1;overflow:auto;min-height:240px;max-height:55vh}.message{max-width:88%;border-radius:13px;padding:11px 13px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}.message.assistant{align-self:flex-start;background:#20283a;border:1px solid #303b51;color:#e7ecf6}.message.user{align-self:flex-end;background:#40366e;color:#fff;border:1px solid #65559a}.message.error{background:#351f29;border-color:#64333d;color:#ffc5ca}.message-meta{font-size:10px;color:#9aa7bc;margin-top:6px}
+    .messages{padding:16px;display:flex;flex-direction:column;gap:12px;flex:1;overflow:auto;min-height:240px;max-height:55vh}.message{max-width:88%;border-radius:13px;padding:11px 13px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}.message.assistant{align-self:flex-start;background:#20283a;border:1px solid #303b51;color:#e7ecf6}.message.user{align-self:flex-end;background:#40366e;color:#fff;border:1px solid #65559a}.message.error{background:#351f29;border-color:#64333d;color:#ffc5ca}.message-meta{font-size:10px;color:#b8a9ee;margin-top:8px;padding-top:6px;border-top:1px solid #ffffff18;overflow-wrap:anywhere}
     .composer{border-top:1px solid var(--line);padding:12px;display:flex;gap:9px;align-items:flex-end;background:#0e1522}.composer textarea{flex:1;resize:vertical;min-height:48px;max-height:130px;background:#151e2d;color:var(--text);border:1px solid #354158;border-radius:11px;padding:12px;font:13px/1.4 inherit;outline:none}.composer textarea:focus{border-color:#8674dc}.composer button{border:0;border-radius:11px;padding:0 16px;height:48px;background:linear-gradient(135deg,var(--purple),var(--purple2));color:#fff;font-weight:700}.composer button:disabled{opacity:.5;cursor:not-allowed}
     .note{font-size:11px;color:#9aa7bc;line-height:1.55;margin:12px 2px}.note strong{color:#e3d8ff}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}.ghost{border:1px solid var(--line);background:#151e2d;color:#c5cee0;border-radius:9px;padding:8px 11px;font-size:11px}
     @media(max-width:520px){.wrap{padding:12px 11px 18px}.intro h1{font-size:23px}.messages{max-height:56vh;padding:12px}.message{max-width:94%}.composer{padding:9px}.composer button{padding:0 12px}}
@@ -39,7 +39,7 @@
       <div class="chat-head">
         <div class="avatar">♜</div>
         <div><strong>Coordenador ECLIPSE</strong><small>Assistente de planejamento</small></div>
-        <span class="model-pill">Modelos gratuitos</span>
+        <span class="model-pill" id="model-pill" title="O modelo será identificado após a primeira resposta">Aguardando modelo</span>
       </div>
       <div class="messages" id="messages" aria-live="polite">
         <div class="message assistant">Olá! Sou o primeiro coordenador do ECLIPSE. Posso ajudar a planejar sistemas, mapas, inimigos, missões e etapas de desenvolvimento. O que vamos organizar primeiro?</div>
@@ -70,16 +70,27 @@
       const sendButton = document.getElementById('send-button');
       const checkButton = document.getElementById('check-button');
       const clearButton = document.getElementById('clear-button');
+      const modelPill = document.getElementById('model-pill');
 
       function setStatus(kind, text) {
         statusDot.className = 'dot' + (kind ? ' ' + kind : '');
         statusText.textContent = text;
       }
 
-      function addMessage(text, type) {
+      function addMessage(text, type, model = '') {
         const bubble = document.createElement('div');
         bubble.className = 'message ' + type;
         bubble.textContent = text;
+
+        // Mostra o identificador exato devolvido pelo Worker/OpenRouter.
+        // textContent evita interpretar o identificador como HTML.
+        if (type === 'assistant' && model) {
+          const meta = document.createElement('div');
+          meta.className = 'message-meta';
+          meta.textContent = 'Modelo utilizado: ' + model;
+          bubble.appendChild(meta);
+        }
+
         messages.appendChild(bubble);
         messages.scrollTop = messages.scrollHeight;
         return bubble;
@@ -121,8 +132,15 @@
           if (!response.ok || !data.ok || typeof data.answer !== 'string') {
             throw new Error(data.error || 'O servidor não conseguiu responder.');
           }
-          addMessage(data.answer, 'assistant');
-          setStatus('ok', 'Resposta recebida do coordenador.');
+          const modelUsed = typeof data.model === 'string' && data.model.trim()
+            ? data.model.trim()
+            : 'não informado pelo servidor';
+          addMessage(data.answer, 'assistant', modelUsed);
+          modelPill.textContent = modelUsed === 'não informado pelo servidor'
+            ? 'Modelo não informado'
+            : 'Último: ' + modelUsed;
+          modelPill.title = 'Identificador do modelo devolvido pelo OpenRouter: ' + modelUsed;
+          setStatus('ok', 'Resposta recebida do coordenador. Modelo: ' + modelUsed); 
         } catch (error) {
           loading.remove();
           addMessage('Não consegui obter uma resposta: ' + error.message, 'error');
